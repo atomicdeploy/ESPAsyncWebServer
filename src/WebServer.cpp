@@ -221,6 +221,7 @@ bool AsyncWebServer::_attachHandler(AsyncWebServerRequest *request) {
     }
   }
   // A catch-all handler is always installed — fallback to it.
+  async_ws_log_v("No matching handler for %s, using the fallback", request->methodToString());
   request->setHandler(_catchAllHandler.get());
   return true;
 }

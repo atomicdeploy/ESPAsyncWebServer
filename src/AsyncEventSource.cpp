@@ -290,6 +290,10 @@ void AsyncEventSourceClient::_runQueue() {
   // If we exited the loop with messages still in the queue, it means we couldn't send all of them;
   // flag that we're waiting for an acknowledgment from the client
   if (!_messageQueue.empty()) {
+    async_ws_log_v(
+      "SSE paused: %u queued, %u bytes in flight, limit %u", static_cast<unsigned>(_messageQueue.size()), static_cast<unsigned>(_inflight),
+      static_cast<unsigned>(_max_inflight)
+    );
     _ack_pending = true;
   }
 
@@ -468,7 +472,7 @@ void AsyncEventSource::_adjust_inflight_window() {
         c->set_max_inflight_bytes(inflight);
       }
     }
-    // Serial.printf("adjusted inflight to: %u\n", inflight);
+    async_ws_log_v("SSE window: %u clients, %u bytes per client", static_cast<unsigned>(clientCount), static_cast<unsigned>(inflight));
   }
 }
 
