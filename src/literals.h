@@ -76,6 +76,7 @@ static constexpr const char T_filename[] = "filename";
 static constexpr const char T_gzip[] = "gzip";
 static constexpr const char T_Host[] = "host";
 static constexpr const char T_HTTP_1_0[] = "HTTP/1.0";
+static constexpr const char T_HTTP_1_1[] = "HTTP/1.1";
 static constexpr const char T_HTTP_100_CONT[] = "HTTP/1.1 100 Continue\r\n\r\n";
 // Minimal pre-assembled 503 error head, emitted as-is by
 // AsyncWebServerRequest::sendRawResponse() when the connection is dropped after

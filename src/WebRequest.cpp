@@ -359,8 +359,12 @@ bool AsyncWebServerRequest::_parseReqHead() {
     return false;
   }
 
-  if (!_temp.startsWith(T_HTTP_1_0)) {
+  if (_temp == T_HTTP_1_0) {
+    _version = 0;
+  } else if (_temp == T_HTTP_1_1) {
     _version = 1;
+  } else {
+    return false;
   }
 
   _temp = asyncsrv::emptyString;
